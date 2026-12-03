@@ -2,16 +2,15 @@
 
 **An Audit Protocol for Testing Conformal Guardrails Under Distribution Shift**
 
-[![arXiv](https://img.shields.io/badge/arXiv-2512.XXXXX-b31b1b.svg)](https://arxiv.org/abs/2512.XXXXX)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 
 ## Overview
 
-Conformal prediction methods promise distribution-free coverage guarantees for RAG systems. However, these guarantees assume exchangeability between calibration and deployment data—an assumption that systematically fails in practice.
+Conformal prediction assumes that calibration and deployment examples are exchangeable. ConformalDrift measures coverage and false positives when the test distribution changes.
 
-**ConformalDrift** is an audit protocol for stress-testing conformal guardrails under realistic distribution shifts.
+## Recorded audit results
 
-## Key Findings
+The [CRG run](results/crg_audit_results.json) and [Rules-Check run](results/rules_check_results.json) both targeted 95% coverage. The table shows the metrics and verdict labels stored in those reports.
 
 | Guardrail | Shift Type | Coverage | FPR | Verdict |
 |-----------|------------|----------|-----|---------|
@@ -32,10 +31,10 @@ Conformal prediction methods promise distribution-free coverage guarantees for R
 pip install -e .
 ```
 
-Or install dependencies:
+For the model-based experiments:
 
 ```bash
-pip install -r requirements.txt
+pip install -e ".[full]"
 ```
 
 ## Quick Start
@@ -74,11 +73,10 @@ python experiments/run_crg_audit.py \
     --halueval data/halueval_test.json
 ```
 
-### Run full audit protocol
+### Try the command-line demo
 
 ```bash
-conformal-drift audit --scenario temporal
-conformal-drift audit --scenario cross-dataset
+conformal-drift demo --scenario temporal
 ```
 
 ## Repository Structure
@@ -100,8 +98,7 @@ conformaldrift/
 ├── data/                       # Evaluation datasets
 ├── results/                    # Experiment outputs (JSON)
 ├── tests/
-├── requirements.txt
-├── setup.py
+├── pyproject.toml
 └── LICENSE
 ```
 
@@ -146,12 +143,12 @@ ConformalDrift introduces three audit metrics:
 ## Citation
 
 ```bibtex
-@article{sinha2025conformaldrift,
+@misc{sinha2025conformaldrift,
   title={ConformalDrift: An Audit Protocol for Testing Conformal
          Guardrails Under Distribution Shift},
   author={Sinha, Debu},
-  journal={arXiv preprint arXiv:2512.XXXXX},
-  year={2025}
+  year={2025},
+  url={https://github.com/debu-sinha/conformaldrift}
 }
 ```
 
